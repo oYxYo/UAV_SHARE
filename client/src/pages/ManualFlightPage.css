@@ -1,0 +1,477 @@
+/* Manual flight — realtime monitor workbench.
+ * Shell uses `.ui-v2` tokens; point-cloud canvas stays inverted (--ds-media-bg).
+ * Page-scoped classes only (manual-flight-*); no shared scan-* / uav-page-header selectors. */
+
+.manual-flight-page {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  padding: var(--space-page);
+  box-sizing: border-box;
+  gap: var(--ds-space-1_5);
+  overflow-x: hidden;
+}
+
+.manual-flight-page-header.ui-page-header {
+  flex: 0 0 auto;
+}
+
+.manual-flight-page .manual-flight-back-btn.ui-control--secondary {
+  border-radius: var(--ds-radius-control);
+  font-weight: 500;
+}
+
+.manual-flight-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Compact telemetry ── */
+.manual-flight-telemetry {
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--ds-border-default);
+  border-radius: var(--ds-radius-card);
+  background: var(--ds-bg-surface);
+  box-shadow: var(--ds-shadow-xs);
+  overflow: hidden;
+}
+
+.manual-flight-telemetry-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.35fr) minmax(0, 1.35fr);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.manual-flight-telemetry-cell {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  padding: 10px 12px;
+  border-right: 1px solid var(--ds-border-subtle);
+  background: transparent;
+}
+
+.manual-flight-telemetry-cell:last-child {
+  border-right: none;
+}
+
+.manual-flight-telemetry-label {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  color: var(--ds-text-secondary);
+  white-space: nowrap;
+}
+
+.manual-flight-telemetry-value {
+  min-width: 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--ds-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.manual-flight-telemetry-value.manual-flight-mono {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--ds-text-tertiary);
+}
+
+.manual-flight-telemetry-badge.ui-status-badge {
+  min-height: 20px;
+  padding: 1px 7px;
+  font-size: 0.6875rem;
+}
+
+.manual-flight-telemetry-badge .manual-flight-mono {
+  font-size: inherit;
+  font-weight: 600;
+}
+
+/* ── Workbench ── */
+.manual-flight-workbench.split-workbench {
+  flex: 1 1 auto;
+  min-height: 0;
+  align-items: stretch;
+}
+
+.manual-flight-main {
+  position: relative;
+  min-height: 0;
+  border-radius: var(--ds-radius-card);
+  overflow: hidden;
+  background: var(--ds-media-bg);
+  border: 1px solid var(--ds-border-default);
+  box-shadow: var(--ds-shadow-xs);
+}
+
+.manual-flight-main--inverted-canvas {
+  background: var(--ds-media-bg);
+}
+
+.manual-flight-view-layer.is-primary {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.manual-flight-view-layer.is-pip {
+  position: absolute;
+  top: var(--ds-space-1_5);
+  right: var(--ds-space-1_5);
+  width: min(280px, 32%);
+  aspect-ratio: 16 / 9;
+  border-radius: var(--ds-radius-control);
+  border: 1px solid var(--ds-border-strong);
+  overflow: hidden;
+  box-shadow: var(--ds-shadow-md);
+  z-index: 20;
+  cursor: pointer;
+  background: var(--ds-media-bg);
+}
+
+.manual-flight-view-layer.is-pip:focus-visible {
+  outline: none;
+  box-shadow: var(--ds-shadow-focus);
+}
+
+.manual-flight-map-layer.is-pip .manual-flight-canvas {
+  pointer-events: none;
+}
+
+.manual-flight-view-pip-hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  padding: 6px 8px;
+  font-size: 0.72rem;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--ds-text-inverse);
+  background: linear-gradient(180deg, transparent, rgba(2, 6, 23, 0.82));
+  pointer-events: none;
+}
+
+.manual-flight-canvas {
+  position: absolute;
+  inset: 0;
+}
+
+.manual-flight-canvas canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.manual-flight-video-wrapper {
+  background: #000;
+}
+
+.manual-flight-video-wrapper.is-pip::after {
+  content: '点击展开视频';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  padding: 6px 8px;
+  font-size: 0.72rem;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--ds-text-inverse);
+  background: linear-gradient(180deg, transparent, rgba(2, 6, 23, 0.82));
+  pointer-events: none;
+}
+
+.manual-flight-video-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  background: #000;
+}
+
+.manual-flight-video-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8125rem;
+  color: var(--ds-text-secondary);
+  background: rgba(2, 6, 23, 0.72);
+}
+
+.manual-flight-canvas-chrome {
+  position: absolute;
+  top: 0;
+  left: 0;
+  /* Reserve right/top space so chrome never covers the PiP */
+  right: calc(min(280px, 32%) + var(--ds-space-2));
+  z-index: 22;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--ds-space-1);
+  padding: var(--ds-space-1);
+  max-width: min(480px, 100%);
+  pointer-events: none;
+  box-sizing: border-box;
+}
+
+.manual-flight-notice {
+  pointer-events: auto;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--ds-space-1);
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: var(--ds-space-1) var(--ds-space-1_5);
+  border-radius: var(--ds-radius-card);
+  border: 1px solid var(--ds-danger-border);
+  background: var(--ds-danger-soft);
+  color: var(--ds-danger-strong);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  box-shadow: var(--ds-shadow-sm);
+}
+
+.manual-flight-notice-dismiss.ui-control {
+  flex-shrink: 0;
+  min-height: var(--ds-control-h-sm);
+  padding: 0 var(--ds-space-1);
+  font-size: 0.75rem;
+}
+
+/* ── Side inspector (narrow ops) ── */
+.manual-flight-side {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-radius: var(--ds-radius-card);
+  border: 1px solid var(--ds-border-default);
+  background: var(--ds-bg-surface);
+  box-shadow: var(--ds-shadow-xs);
+  overflow: hidden;
+}
+
+.manual-flight-side-scroll.scroll-region {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-1_5);
+  padding: var(--ds-space-1_5);
+}
+
+.manual-flight-ops-panel.ui-panel {
+  flex-shrink: 0;
+}
+
+.manual-flight-ops-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-1);
+}
+
+.manual-flight-ops-group-label {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ds-text-secondary);
+}
+
+.manual-flight-ops-hint {
+  margin: 0;
+  font-size: 0.6875rem;
+  line-height: 1.4;
+  color: var(--ds-text-tertiary);
+}
+
+.manual-flight-op-btn.ui-control {
+  width: 100%;
+}
+
+.manual-flight-op-btn--land.ui-control--danger-soft {
+  /* Land stays visually secondary; never default focus */
+  order: 2;
+}
+
+.manual-flight-ops-disabled-reason,
+.manual-flight-ops-pending-reason {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  border-radius: var(--ds-radius-control);
+  padding: var(--ds-space-1);
+  border: 1px solid var(--ds-border-default);
+}
+
+.manual-flight-ops-disabled-reason {
+  color: var(--ds-warning-strong);
+  background: var(--ds-warning-soft);
+}
+
+.manual-flight-ops-pending-reason {
+  color: var(--ds-brand-strong, var(--ds-text-primary));
+  background: var(--ds-brand-soft, var(--ds-bg-muted));
+}
+
+.manual-flight-stats {
+  margin-top: var(--ds-space-1_5);
+  padding-top: var(--ds-space-1_5);
+  border-top: 1px solid var(--ds-border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-1);
+}
+
+.manual-flight-stats-list {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.manual-flight-stats-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--ds-space-1);
+  font-size: 0.75rem;
+}
+
+.manual-flight-stats-row dt {
+  margin: 0;
+  color: var(--ds-text-secondary);
+  font-weight: 500;
+}
+
+.manual-flight-stats-row dd {
+  margin: 0;
+  color: var(--ds-text-tertiary);
+  font-weight: 500;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .manual-flight-page .ui-control {
+    transition: none;
+  }
+}
+
+@media (max-width: 1279px) {
+  .manual-flight-canvas-chrome {
+    right: calc(min(240px, 34%) + var(--ds-space-2));
+  }
+}
+
+@media (max-width: 1023px) {
+  .manual-flight-telemetry-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .manual-flight-telemetry-cell {
+    border-right: 1px solid var(--ds-border-subtle);
+    border-bottom: 1px solid var(--ds-border-subtle);
+  }
+
+  .manual-flight-telemetry-cell:nth-child(3n) {
+    border-right: none;
+  }
+
+  .manual-flight-telemetry-cell:nth-child(n + 4) {
+    border-bottom: none;
+  }
+
+  .manual-flight-view-layer.is-pip {
+    width: min(220px, 36%);
+  }
+
+  .manual-flight-canvas-chrome {
+    right: calc(min(220px, 36%) + var(--ds-space-2));
+  }
+}
+
+@media (max-width: 767px) {
+  .manual-flight-page {
+    padding: var(--ds-space-1_5);
+    gap: var(--ds-space-1);
+  }
+
+  .manual-flight-telemetry-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .manual-flight-telemetry-cell:nth-child(3n) {
+    border-right: 1px solid var(--ds-border-subtle);
+  }
+
+  .manual-flight-telemetry-cell:nth-child(2n) {
+    border-right: none;
+  }
+
+  .manual-flight-telemetry-cell:nth-child(n + 4) {
+    border-bottom: 1px solid var(--ds-border-subtle);
+  }
+
+  .manual-flight-telemetry-cell:nth-child(n + 5) {
+    border-bottom: none;
+  }
+
+  .manual-flight-telemetry-cell:last-child {
+    border-bottom: none;
+  }
+
+  /* PiP moves to bottom-right; chrome can use full top width */
+  .manual-flight-canvas-chrome {
+    right: var(--ds-space-1);
+    max-width: calc(100% - var(--ds-space-2));
+  }
+
+  .manual-flight-view-layer.is-pip {
+    top: auto;
+    bottom: var(--ds-space-1);
+    right: var(--ds-space-1);
+    width: min(160px, 42%);
+  }
+
+  .manual-flight-side {
+    max-height: none;
+    overflow: visible;
+  }
+
+  .manual-flight-side-scroll.scroll-region {
+    overflow: visible;
+  }
+
+  .manual-flight-ops-group {
+    gap: var(--ds-space-1_5);
+  }
+
+  .manual-flight-op-btn.ui-control {
+    min-height: var(--ds-touch-min);
+  }
+}
+
+@media (max-height: 720px) {
+  .manual-flight-page {
+    gap: var(--ds-space-1);
+  }
+
+  .manual-flight-main {
+    min-height: 220px;
+  }
+}

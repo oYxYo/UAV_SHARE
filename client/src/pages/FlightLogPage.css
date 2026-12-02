@@ -1,0 +1,370 @@
+/* Flight log — page-specific dense list/table layout.
+ * Surfaces, controls, and status tones come from `.ui-v2` + uiPrimitives. */
+
+.flight-log-page {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  padding: var(--space-page);
+  box-sizing: border-box;
+  gap: var(--ds-space-2);
+  overflow-x: hidden;
+}
+
+.flight-log-header.ui-page-header {
+  flex: 0 0 auto;
+}
+
+.flight-log-page .flight-log-back-btn.ui-control--secondary {
+  border-radius: var(--ds-radius-control);
+  font-weight: 500;
+}
+
+.flight-log-main {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--ds-border-default);
+  border-radius: var(--ds-radius-card);
+  background: var(--ds-bg-surface);
+  box-shadow: var(--ds-shadow-xs);
+  overflow: hidden;
+}
+
+.flight-log-metrics {
+  flex: 0 0 auto;
+  padding: var(--ds-space-1_5) var(--ds-space-2) var(--ds-space-1);
+}
+
+.flight-log-toolbar {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ds-space-2);
+  flex-wrap: wrap;
+  padding: var(--ds-space-1) var(--ds-space-2);
+  border-bottom: 1px solid var(--ds-border-subtle);
+  background: var(--ds-bg-subtle);
+}
+
+.flight-log-toolbar-group {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-1);
+  min-width: 0;
+}
+
+.flight-log-toolbar-group.types {
+  flex: 1;
+  min-width: 0;
+  align-items: flex-start;
+}
+
+.flight-log-field {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-0_5);
+  min-width: 0;
+}
+
+.flight-log-field-label {
+  flex: 0 0 auto;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--ds-text-secondary);
+  line-height: var(--ds-touch-min);
+}
+
+.flight-log-filter-select {
+  min-width: 10rem;
+  max-width: 18rem;
+  height: var(--ds-touch-min);
+  padding: 0 10px;
+  border-radius: var(--ds-radius-control);
+  border: 1px solid var(--ds-border-strong);
+  background: var(--ds-bg-surface);
+  color: var(--ds-text-primary);
+  font-size: 0.8125rem;
+}
+
+.flight-log-filter-select:focus-visible {
+  outline: none;
+  box-shadow: var(--ds-shadow-focus);
+}
+
+.flight-log-type-chips {
+  display: flex;
+  gap: var(--ds-space-0_5);
+  flex-wrap: wrap;
+  align-items: center;
+  min-width: 0;
+}
+
+.flight-log-type-chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--ds-touch-min);
+  padding: 0 12px;
+  border-radius: var(--ds-radius-pill);
+  border: 1px solid var(--ds-border-strong);
+  background: var(--ds-bg-surface);
+  color: var(--ds-text-secondary);
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+  transition:
+    border-color var(--ds-transition),
+    background-color var(--ds-transition),
+    color var(--ds-transition),
+    box-shadow var(--ds-transition);
+}
+
+.flight-log-type-chip input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.flight-log-type-chip:hover {
+  border-color: var(--ds-brand);
+  color: var(--ds-brand-strong);
+}
+
+.flight-log-type-chip.is-active {
+  border-color: transparent;
+  background: var(--ds-brand-soft);
+  color: var(--ds-brand-strong);
+}
+
+.flight-log-type-chip:focus-within {
+  box-shadow: var(--ds-shadow-focus);
+}
+
+.flight-log-content {
+  flex: 1;
+  min-height: 0;
+  padding: var(--ds-space-1_5) var(--ds-space-2) var(--ds-space-2);
+}
+
+.flight-log-error {
+  margin: 0 0 var(--ds-space-1);
+  border: 1px solid var(--ds-danger-border);
+  color: var(--ds-danger-strong);
+  background: var(--ds-danger-soft);
+  border-radius: var(--ds-radius-card);
+  padding: var(--ds-space-1) var(--ds-space-1_5);
+  font-size: 0.875rem;
+}
+
+.flight-log-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.flight-log-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+}
+
+.flight-log-table th,
+.flight-log-table td {
+  padding: var(--ds-space-1) var(--ds-space-1_5);
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--ds-border-subtle);
+}
+
+.flight-log-table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--ds-bg-subtle);
+  color: var(--ds-text-secondary);
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.flight-log-table tbody tr:hover {
+  background: var(--ds-bg-subtle);
+}
+
+.flight-log-table tbody tr:focus-within {
+  background: var(--ds-brand-soft);
+}
+
+.flight-log-time,
+.flight-log-task,
+.flight-log-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.flight-log-time {
+  color: var(--ds-text-secondary);
+  white-space: nowrap;
+}
+
+.flight-log-task {
+  color: var(--ds-text-tertiary);
+  word-break: break-all;
+  max-width: 16rem;
+}
+
+.flight-log-muted {
+  color: var(--ds-text-secondary);
+  font-size: 0.8125rem;
+}
+
+.flight-log-kv-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 2px var(--ds-space-1_5);
+}
+
+.flight-log-kv {
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--ds-space-0_5);
+  color: var(--ds-text-primary);
+  line-height: 1.4;
+}
+
+.flight-log-kv-key {
+  color: var(--ds-text-secondary);
+}
+
+.flight-log-kv-key::after {
+  content: ':';
+}
+
+.flight-log-files {
+  display: grid;
+  gap: var(--ds-space-1_5);
+}
+
+.flight-log-file-value {
+  margin: 0;
+  color: var(--ds-text-secondary);
+  font-size: 0.8125rem;
+  word-break: break-all;
+}
+
+.flight-log-file-chunks {
+  margin-top: var(--ds-space-1);
+}
+
+.flight-log-file-chunk-row {
+  display: flex;
+  gap: var(--ds-space-1_5);
+  align-items: center;
+  flex-wrap: wrap;
+  padding: var(--ds-space-0_5) 0;
+  border-bottom: 1px solid var(--ds-border-subtle);
+  font-size: 0.8125rem;
+  color: var(--ds-text-primary);
+}
+
+.flight-log-file-chunk-row:last-child {
+  border-bottom: 0;
+}
+
+@media (max-width: 1023px) {
+  .flight-log-task {
+    max-width: 12rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .flight-log-page {
+    gap: var(--ds-space-1_5);
+  }
+
+  .flight-log-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .flight-log-toolbar-group.types {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .flight-log-filter-select {
+    max-width: none;
+    width: 100%;
+  }
+
+  /* Card-stack table: keep fields, avoid page-level horizontal scroll */
+  .flight-log-table-wrap {
+    overflow-x: visible;
+  }
+
+  .flight-log-table,
+  .flight-log-table thead,
+  .flight-log-table tbody,
+  .flight-log-table tr,
+  .flight-log-table th,
+  .flight-log-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .flight-log-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+  }
+
+  .flight-log-table tr {
+    margin-bottom: var(--ds-space-1);
+    border: 1px solid var(--ds-border-default);
+    border-radius: var(--ds-radius-control);
+    background: var(--ds-bg-surface);
+    padding: var(--ds-space-1);
+  }
+
+  .flight-log-table td {
+    border-bottom: 0;
+    padding: var(--ds-space-0_5) 0;
+  }
+
+  .flight-log-table td::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 2px;
+    color: var(--ds-text-secondary);
+    font-size: 0.6875rem;
+    font-weight: 600;
+  }
+
+  .flight-log-time {
+    white-space: normal;
+  }
+
+  .flight-log-task {
+    max-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flight-log-type-chip,
+  .flight-log-filter-select,
+  .flight-log-page .flight-log-back-btn {
+    transition: none;
+  }
+}

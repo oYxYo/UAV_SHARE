@@ -1,0 +1,26 @@
+{
+  "uav_pla_con": {
+    "DilateRadius": 0.2,
+    "VoxelWidth": 0.1,
+    "MapBound": [-10, 100, -50, 50, -1, 10],
+    "MaxVelMag": 0.6,
+    "MaxBdrMag": 2.1,
+    "MaxTiltAngle": 1.05,
+    "MinThrust": 2.0,
+    "MaxThrust": 12.0,
+    "VehicleMass": 0.61,
+    "GravAcc": 9.8,
+    "HorizDrag": 0.2,
+    "VertDrag": 0.3,
+    "ParasDrag": 0.01,
+    "SpeedEps": 0.0001,
+    "WeightT": 80.0,
+    "ChiVec": [10000.0, 10000.0, 10000.0, 10000.0, 100000.0],
+    "SmoothingEps": 10.0,
+    "IntegralIntervs": 16,
+    "RelCostTol": 0.00001,
+    "RuninDis": 1.5,
+    "SafeBoxSize": 0.3
+  }
+}
+

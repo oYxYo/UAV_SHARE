@@ -1,0 +1,78 @@
+.gps-route-map {
+  position: absolute;
+  inset: 0;
+}
+
+.gps-route-map-canvas {
+  position: absolute;
+  inset: 0;
+}
+
+.gps-route-map-tools {
+  position: absolute;
+  z-index: 2;
+  top: 12px;
+  left: 12px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.gps-route-map-locate {
+  width: var(--ds-touch-min);
+  padding: 0;
+  font-size: 16px;
+}
+
+.gps-route-map-search input {
+  height: 32px;
+  border-radius: var(--ds-radius-control);
+  border: 1px solid var(--ds-border-default);
+  background: var(--ds-bg-surface, #ffffff);
+  color: var(--ds-text-primary);
+  padding: 0 10px;
+}
+
+.gps-route-map-error {
+  position: absolute;
+  z-index: 2;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  padding: 8px 10px;
+  border-radius: var(--ds-radius-control);
+  background: color-mix(in srgb, var(--ds-bg-elevated) 92%, transparent);
+  color: var(--ds-text-primary);
+}
+
+.gps-map-pin {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #1f6feb;
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+  border: 2px solid white;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+
+.gps-map-pin.is-photo {
+  background: #d97706;
+}
+
+.gps-map-pin.is-selected {
+  outline: 2px solid #37d67a;
+}
+
+.gps-map-aircraft {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ef4444;
+  border: 2px solid white;
+  box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.35);
+}

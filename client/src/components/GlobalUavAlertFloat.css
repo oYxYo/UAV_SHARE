@@ -1,0 +1,217 @@
+/* 浮窗自带 `.ui-v2`，不依赖页面祖先，也不把 --ds-* 写到 :root。 */
+
+.ui-v2.global-uav-alert-float {
+  position: fixed;
+  right: var(--ds-space-2, 16px);
+  bottom: var(--ds-space-2, 16px);
+  width: min(420px, calc(100vw - 2rem));
+  max-height: min(60vh, 540px);
+  z-index: 1100;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--ds-warning, #e8792b);
+  border-radius: var(--ds-radius-modal, 14px);
+  background: var(--ds-bg-surface, #ffffff);
+  box-shadow: var(--ds-shadow-md, 0 2px 10px rgba(16, 24, 40, 0.06));
+  color: var(--ds-text-primary, #1b1f27);
+}
+
+.ui-v2.global-uav-alert-float.has-urgent {
+  border-color: var(--ds-danger, #c4423a);
+}
+
+.ui-v2.global-uav-alert-float.is-collapsed {
+  width: auto;
+  min-width: 12.75rem;
+  max-width: min(420px, calc(100vw - 2rem));
+  max-height: none;
+}
+
+.global-uav-alert-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.global-uav-alert-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ds-space-1, 8px);
+  padding: var(--ds-space-1, 8px) var(--ds-space-1_5, 12px);
+  border-bottom: 1px solid var(--ds-border-default, #dfe3ea);
+  background: var(--ds-warning-soft, #fbf1df);
+}
+
+.ui-v2.global-uav-alert-float.has-urgent .global-uav-alert-header {
+  background: var(--ds-danger-soft, #fce9e7);
+}
+
+.ui-v2.global-uav-alert-float.is-collapsed .global-uav-alert-header {
+  border-bottom: 0;
+}
+
+.global-uav-alert-title-row {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-1, 8px);
+  min-width: 0;
+}
+
+.global-uav-alert-title {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ds-text-primary, #1b1f27);
+  white-space: nowrap;
+}
+
+.global-uav-alert-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.25rem;
+  height: 1.25rem;
+  padding: 0 6px;
+  border-radius: var(--ds-radius-pill, 999px);
+  background: var(--ds-bg-surface, #ffffff);
+  border: 1px solid var(--ds-border-strong, #cfd5df);
+  color: var(--ds-text-tertiary, #5a6272);
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.ui-v2.global-uav-alert-float .global-uav-alert-toggle.ui-control {
+  min-height: var(--ds-control-h-sm, 28px);
+  padding: 0 var(--ds-space-1, 8px);
+  font-size: 0.75rem;
+  flex-shrink: 0;
+}
+
+.global-uav-alert-list {
+  padding: var(--ds-space-1, 8px);
+  display: grid;
+  gap: var(--ds-space-1, 8px);
+  overflow: auto;
+  max-height: calc(min(60vh, 540px) - 48px);
+}
+
+.global-uav-alert-item {
+  border-radius: var(--ds-radius-card, 10px);
+  padding: var(--ds-space-1, 8px) var(--ds-space-1_5, 12px);
+  border: 1px solid var(--ds-warning, #e8792b);
+  background: var(--ds-warning-soft, #fbf1df);
+}
+
+.global-uav-alert-item.is-error {
+  border-color: var(--ds-danger, #c4423a);
+  background: var(--ds-danger-soft, #fce9e7);
+  animation: global-uav-alert-blink 1s ease-in-out infinite;
+}
+
+.global-uav-alert-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--ds-space-1, 8px);
+  margin-bottom: 4px;
+}
+
+.global-uav-alert-uav {
+  font-size: 0.75rem;
+  color: var(--ds-text-secondary, #737e90);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.global-uav-alert-message {
+  font-size: 0.8125rem;
+  color: var(--ds-text-primary, #1b1f27);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.global-uav-alert-code {
+  margin-top: 4px;
+  font-size: 0.75rem;
+  color: var(--ds-text-secondary, #737e90);
+  word-break: break-all;
+}
+
+.global-uav-alert-actions {
+  display: flex;
+  gap: var(--ds-space-1, 8px);
+  margin-top: var(--ds-space-1, 8px);
+}
+
+.ui-v2.global-uav-alert-float .global-uav-alert-action.ui-control {
+  flex: 1;
+  min-height: var(--ds-control-h-md, 36px);
+  font-size: 0.8125rem;
+}
+
+.global-uav-alert-action-notice {
+  margin-top: var(--ds-space-0_5, 4px);
+  font-size: 0.75rem;
+  line-height: 1.35;
+}
+
+.global-uav-alert-action-notice.is-error {
+  color: var(--ds-danger-strong, #9e332e);
+}
+
+.global-uav-alert-action-notice.is-ok {
+  color: var(--ds-success-strong, #157352);
+}
+
+@keyframes global-uav-alert-blink {
+  0%,
+  100% {
+    box-shadow: inset 0 0 0 1px rgba(196, 66, 58, 0.12);
+  }
+  50% {
+    box-shadow: inset 0 0 0 1px rgba(196, 66, 58, 0.42);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .global-uav-alert-item.is-error {
+    animation: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .ui-v2.global-uav-alert-float {
+    right: var(--ds-space-1, 8px);
+    width: calc(100vw - 1rem);
+  }
+
+  .ui-v2.global-uav-alert-float.is-collapsed {
+    width: auto;
+    max-width: calc(100vw - 1rem);
+  }
+
+  .global-uav-alert-actions {
+    flex-direction: column;
+  }
+}
+
+@media (max-height: 640px) {
+  .ui-v2.global-uav-alert-float {
+    max-height: min(70vh, calc(100dvh - 2rem));
+  }
+
+  .global-uav-alert-list {
+    max-height: calc(min(70vh, calc(100dvh - 2rem)) - 48px);
+  }
+}

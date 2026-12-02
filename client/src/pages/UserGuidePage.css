@@ -1,0 +1,399 @@
+/* User guide — document layout under `.ui-v2`.
+ * Surfaces / controls / status come from design tokens; no global h2/p overrides. */
+
+.ui-v2.user-guide-page {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  padding: var(--space-page);
+  box-sizing: border-box;
+  gap: var(--ds-space-2);
+  /* Desktop: lock shell so only `.user-guide-content` scrolls (no page twin scrollbar). */
+  overflow: hidden;
+  color: var(--ds-text-primary);
+  background: var(--ds-bg-page);
+}
+
+.ui-v2.user-guide-page .user-guide-header.ui-page-header {
+  flex: 0 0 auto;
+}
+
+.ui-v2.user-guide-page .user-guide-back.ui-control--secondary {
+  border-radius: var(--ds-radius-control);
+  font-weight: 500;
+}
+
+/* Desktop: header fixed in shell; body is TOC + scrolling article.
+ * Narrow (≤1023 via app-shell--scrollable-sm): page grows; document scrolls. */
+.ui-v2.user-guide-page .user-guide-layout {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(11rem, 13.5rem) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: var(--ds-space-2);
+  align-items: stretch;
+  overflow: hidden;
+}
+
+/* Desktop TOC fills the column; keep card radius on all corners. */
+.ui-v2.user-guide-page .user-guide-toc {
+  align-self: stretch;
+  min-height: 0;
+  overflow: hidden;
+  padding: var(--ds-space-1_5);
+  border: 1px solid var(--ds-border-default);
+  border-radius: var(--ds-radius-card);
+  background: var(--ds-bg-surface);
+  box-shadow: var(--ds-shadow-xs);
+}
+
+.ui-v2.user-guide-page .user-guide-toc-heading {
+  margin: 0 0 var(--ds-space-1);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--ds-text-secondary);
+}
+
+.ui-v2.user-guide-page .user-guide-toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ui-v2.user-guide-page .user-guide-toc-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ds-text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.35;
+  padding: 0.5rem 0.65rem;
+  border-radius: var(--ds-radius-control);
+  cursor: pointer;
+  transition: background var(--ds-transition), color var(--ds-transition), border-color var(--ds-transition);
+}
+
+.ui-v2.user-guide-page .user-guide-toc-item:hover {
+  background: var(--ds-brand-soft);
+  color: var(--ds-text-primary);
+}
+
+.ui-v2.user-guide-page .user-guide-toc-item:focus-visible {
+  outline: none;
+  box-shadow: var(--ds-shadow-focus);
+}
+
+.ui-v2.user-guide-page .user-guide-toc-item.is-active {
+  background: var(--ds-brand-soft);
+  border-color: var(--ds-border-default);
+  color: var(--ds-brand-strong);
+  font-weight: 600;
+}
+
+.ui-v2.user-guide-page .user-guide-toc-item.is-active::before {
+  content: '';
+  display: inline-block;
+  width: 0.35rem;
+  height: 0.35rem;
+  margin-right: 0.45rem;
+  border-radius: 50%;
+  background: var(--ds-brand);
+  vertical-align: 0.1em;
+}
+
+.ui-v2.user-guide-page .user-guide-toc-compact {
+  display: none;
+}
+
+.ui-v2.user-guide-page .user-guide-toc-summary {
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ds-text-primary);
+  list-style: none;
+}
+
+.ui-v2.user-guide-page .user-guide-toc-summary::-webkit-details-marker {
+  display: none;
+}
+
+.ui-v2.user-guide-page .user-guide-toc-summary::after {
+  content: '▾';
+  float: right;
+  color: var(--ds-text-secondary);
+}
+
+.ui-v2.user-guide-page .user-guide-toc-compact[open] .user-guide-toc-summary::after {
+  content: '▴';
+}
+
+.ui-v2.user-guide-page .user-guide-toc-compact .user-guide-toc-list {
+  margin-top: var(--ds-space-1);
+}
+
+/* Reading column: primary scroll container on desktop (≥1024). */
+.ui-v2.user-guide-page .user-guide-content {
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 0 var(--ds-space-1) var(--ds-space-2);
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-3);
+  scroll-behavior: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ui-v2.user-guide-page .user-guide-content {
+    scroll-behavior: smooth;
+  }
+}
+
+.ui-v2.user-guide-page .user-guide-section {
+  scroll-margin-top: var(--ds-space-2);
+  padding: 0;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+}
+
+.ui-v2.user-guide-page .user-guide-section + .user-guide-section {
+  padding-top: var(--ds-space-1);
+  border-top: 1px solid var(--ds-border-subtle);
+}
+
+.ui-v2.user-guide-page .user-guide-section h2 {
+  margin: 0 0 var(--ds-space-1_5);
+  font-size: 1.2rem;
+  font-weight: 680;
+  color: var(--ds-text-primary);
+  line-height: 1.3;
+}
+
+.ui-v2.user-guide-page .user-guide-section h3 {
+  margin: var(--ds-space-2) 0 var(--ds-space-1);
+  font-size: 1rem;
+  font-weight: 650;
+  color: var(--ds-text-primary);
+}
+
+.ui-v2.user-guide-page .user-guide-section p,
+.ui-v2.user-guide-page .user-guide-section li {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: var(--ds-text-tertiary);
+}
+
+.ui-v2.user-guide-page .user-guide-lede {
+  color: var(--ds-text-secondary);
+}
+
+.ui-v2.user-guide-page .user-guide-section p + p,
+.ui-v2.user-guide-page .user-guide-section p + ul,
+.ui-v2.user-guide-page .user-guide-section p + ol,
+.ui-v2.user-guide-page .user-guide-section ul + p,
+.ui-v2.user-guide-page .user-guide-section ol + p,
+.ui-v2.user-guide-page .user-guide-section h3 + p,
+.ui-v2.user-guide-page .user-guide-section .user-guide-callout {
+  margin-top: var(--ds-space-1_5);
+}
+
+.ui-v2.user-guide-page .user-guide-steps,
+.ui-v2.user-guide-page .user-guide-bullets {
+  margin: var(--ds-space-1_5) 0 0;
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.ui-v2.user-guide-page .user-guide-bullets ul {
+  margin: 0.35rem 0 0;
+  padding-left: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.ui-v2.user-guide-page .user-guide-section strong {
+  color: var(--ds-text-primary);
+  font-weight: 650;
+}
+
+.ui-v2.user-guide-page .user-guide-callout {
+  padding: var(--ds-space-1) var(--ds-space-1_5);
+  border-radius: var(--ds-radius-control);
+  border: 1px solid var(--ds-border-default);
+  background: var(--ds-bg-subtle);
+  color: var(--ds-text-tertiary);
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+.ui-v2.user-guide-page .user-guide-callout--info {
+  border-color: var(--ds-border-default);
+  background: var(--ds-brand-soft);
+  color: var(--ds-text-primary);
+}
+
+.ui-v2.user-guide-page .user-guide-callout--warning {
+  border-color: #f0d4a8;
+  background: var(--ds-warning-soft);
+  color: var(--ds-text-primary);
+}
+
+.ui-v2.user-guide-page .user-guide-callout--danger {
+  border-color: var(--ds-danger-border);
+  background: var(--ds-danger-soft);
+  color: var(--ds-text-primary);
+}
+
+.ui-v2.user-guide-page .user-guide-flow {
+  list-style: none;
+  margin: var(--ds-space-1_5) 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-1_5);
+}
+
+.ui-v2.user-guide-page .user-guide-flow-step {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  gap: var(--ds-space-1_5);
+  align-items: start;
+}
+
+.ui-v2.user-guide-page .user-guide-flow-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--ds-radius-pill);
+  background: var(--ds-brand-soft);
+  color: var(--ds-brand-strong);
+  font-size: 0.9rem;
+  font-weight: 700;
+  border: 1px solid var(--ds-border-default);
+}
+
+.ui-v2.user-guide-page .user-guide-flow-step h3 {
+  margin: 0.1rem 0 0.25rem;
+}
+
+.ui-v2.user-guide-page .user-guide-flow-step p {
+  color: var(--ds-text-secondary);
+}
+
+.ui-v2.user-guide-page .user-guide-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--ds-space-1_5);
+  margin-top: var(--ds-space-1);
+}
+
+.ui-v2.user-guide-page .user-guide-feature {
+  padding: var(--ds-space-1_5);
+  border-radius: var(--ds-radius-control);
+  border: 1px solid var(--ds-border-subtle);
+  background: var(--ds-bg-subtle);
+}
+
+.ui-v2.user-guide-page .user-guide-feature--muted {
+  opacity: 0.92;
+}
+
+.ui-v2.user-guide-page .user-guide-feature h3 {
+  margin: 0 0 0.4rem;
+}
+
+.ui-v2.user-guide-page .user-guide-feature p {
+  color: var(--ds-text-secondary);
+}
+
+.ui-v2.user-guide-page .user-guide-feature p + p {
+  margin-top: 0.55rem;
+}
+
+.ui-v2.user-guide-page .user-guide-badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-1);
+  margin-top: var(--ds-space-1_5);
+}
+
+.ui-v2.user-guide-page .user-guide-feature .user-guide-badge-row {
+  margin-top: var(--ds-space-1);
+}
+
+@media (max-width: 1023px) {
+  /* Primary scroll: document / app-shell (height:auto). Article must not nest another scroller. */
+  .ui-v2.user-guide-page {
+    overflow-x: hidden;
+    overflow-y: visible;
+  }
+
+  .ui-v2.user-guide-page .user-guide-layout {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
+    height: auto;
+    flex: 0 0 auto;
+    overflow: visible;
+  }
+
+  .ui-v2.user-guide-page .user-guide-toc {
+    position: static;
+    height: auto;
+    max-height: none;
+    overflow: visible;
+    padding: var(--ds-space-1) var(--ds-space-1_5);
+    border-radius: var(--ds-radius-card);
+    box-shadow: var(--ds-shadow-xs);
+  }
+
+  .ui-v2.user-guide-page .user-guide-toc-desktop {
+    display: none;
+  }
+
+  .ui-v2.user-guide-page .user-guide-toc-compact {
+    display: block;
+  }
+
+  .ui-v2.user-guide-page .user-guide-content {
+    height: auto;
+    overflow: visible;
+    padding: 0;
+  }
+
+  .ui-v2.user-guide-page .user-guide-section {
+    scroll-margin-top: 4.5rem;
+  }
+
+  .ui-v2.user-guide-page .user-guide-feature-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 767px) {
+  .ui-v2.user-guide-page {
+    padding: var(--ds-space-1_5);
+  }
+
+  .ui-v2.user-guide-page .user-guide-flow-step {
+    grid-template-columns: 1.75rem minmax(0, 1fr);
+    gap: var(--ds-space-1);
+  }
+}
+

@@ -1,0 +1,50 @@
+{
+  "name": "server",
+  "version": "1.0.0",
+  "description": "",
+  "bin": "index.js",
+  "main": "index.js",
+  "scripts": {
+    "dev": "nodemon index.js",
+    "start": "node index.js",
+    "lint": "npx eslint .",
+    "test": "node --test",
+    "sync:client": "node scripts/sync-client-build.js",
+    "build": "npm --prefix ../client run build && npm run sync:client",
+    "release": "npm run build && npm run build:exe && node ../scripts/fetch-ffmpeg.js --copy tools/ffmpeg/ffmpeg.exe",
+    "build:exe": "pkg . --targets node18-win-x64 --output uav-server.exe"
+  },
+  "nodemonConfig": {
+    "ignore": [
+      "scene/**",
+      "data/**",
+      "uavs.json",
+      "public/**",
+      "test/**"
+    ]
+  },
+  "pkg": {
+    "assets": [
+      "../shared/taskProtocol.json"
+    ]
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "multer": "^2.0.2",
+    "pino": "^9.14.0",
+    "ws": "^8.19.0",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.1",
+    "eslint": "^9.39.1",
+    "nodemon": "^3.1.14",
+    "pkg": "^5.8.1",
+    "supertest": "^7.1.4"
+  }
+}

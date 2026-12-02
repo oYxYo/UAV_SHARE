@@ -1,0 +1,123 @@
+/* Layer 2 — Shared layout shell + split workbench */
+
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: var(--app-shell-max-width);
+  min-height: var(--app-viewport-height);
+  height: var(--app-viewport-height);
+  margin-inline: auto;
+  box-sizing: border-box;
+}
+
+.app-shell-header {
+  flex: 0 0 auto;
+}
+
+.app-shell-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.split-workbench {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: var(--split-main) var(--split-side);
+  grid-template-rows: minmax(0, 1fr);
+  gap: var(--split-gap);
+  padding: var(--space-panel);
+  align-items: stretch;
+}
+
+.split-workbench > .main-canvas-pane,
+.split-workbench > .side-panel-pane,
+.split-workbench > * {
+  min-width: 0;
+  min-height: 0;
+}
+
+.main-canvas-pane {
+  position: relative;
+  overflow: hidden;
+  min-height: 0;
+  height: 100%;
+  align-self: stretch;
+}
+
+.app-shell-body > .main-canvas-pane {
+  flex: 1 1 auto;
+  min-height: 0;
+  height: auto;
+}
+
+.side-panel-pane {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.scroll-region {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+}
+
+/* Layer 3 — Unified responsive breakpoints */
+
+/* Laptop: tighter split, stack on small workbench pages via page class */
+@media (max-width: 1279px) {
+  .split-workbench.split-workbench--stack-laptop {
+    grid-template-columns: 1fr;
+    grid-template-rows: var(--split-stack-height) minmax(0, 1fr);
+  }
+}
+
+/* Tablet / small laptop: force stack */
+@media (max-width: 1023px) {
+  .split-workbench {
+    grid-template-columns: 1fr;
+    grid-template-rows: var(--split-stack-height) minmax(0, 1fr);
+  }
+
+  .split-workbench.split-workbench--keep-row {
+    grid-template-columns: var(--split-main) var(--split-side);
+    grid-template-rows: unset;
+  }
+
+  .app-shell.app-shell--scrollable-sm {
+    height: auto;
+    min-height: var(--app-viewport-height);
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+}
+
+/* Short viewport: whole-page scroll for pages that opt in (e.g. UAV console) */
+@media (max-height: 900px) {
+  .app-shell.app-shell--scrollable-short {
+    height: auto;
+    min-height: var(--app-viewport-height);
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  .app-shell.app-shell--scrollable-short .split-workbench {
+    flex: 0 0 auto;
+    grid-template-rows: auto;
+    align-items: start;
+  }
+
+  .app-shell.app-shell--scrollable-short .split-workbench .main-canvas-pane,
+  .app-shell.app-shell--scrollable-short .split-workbench .side-panel-pane {
+    min-height: auto;
+    height: auto;
+    overflow: visible;
+  }
+}
+
+/* Below 1920px: app-shell stays capped via --app-shell-max-width: 1920px in tokens.css */

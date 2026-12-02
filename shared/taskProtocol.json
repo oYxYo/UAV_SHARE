@@ -1,0 +1,33 @@
+{
+  "taskStatuses": [
+    "sent",
+    "acknowledged",
+    "active",
+    "ending",
+    "succeeded",
+    "failed",
+    "cancelled"
+  ],
+  "inFlightTaskStatuses": [
+    "sent",
+    "acknowledged",
+    "active",
+    "ending"
+  ],
+  "terminalTaskStatuses": [
+    "succeeded",
+    "failed",
+    "cancelled"
+  ],
+  "commandStatuses": [
+    "sent",
+    "acknowledged",
+    "rejected",
+    "timed_out"
+  ],
+  "resultProcesses": [
+    "success",
+    "failed",
+    "cancelled"
+  ]
+}

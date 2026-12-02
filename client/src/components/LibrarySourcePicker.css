@@ -1,0 +1,103 @@
+.library-source-picker-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-1, 8px);
+  flex: 1;
+  min-width: 0;
+}
+
+.library-source-mode {
+  width: 100%;
+}
+
+.library-source-local {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-1, 8px);
+  min-width: 0;
+  padding: var(--ds-space-1, 8px);
+  border-radius: var(--ds-radius-control, 8px);
+  border: 1px solid var(--ds-border-subtle, #edf0f4);
+  background: var(--ds-bg-subtle, #f4f5f7);
+}
+
+.library-source-library {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-1, 8px);
+  min-width: 0;
+}
+
+.library-source-name {
+  font-size: 0.75rem;
+  color: var(--ds-text-primary, #1b1f27);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.library-source-local.is-empty .library-source-name {
+  color: var(--ds-text-secondary, #737e90);
+}
+
+.library-source-hidden {
+  position: absolute;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.library-source-upload-row {
+  display: flex;
+  align-items: center;
+}
+
+.library-source-upload-progress {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-1, 8px);
+}
+
+.library-source-upload-progress-track {
+  flex: 1;
+  height: 6px;
+  border-radius: var(--ds-radius-pill, 999px);
+  overflow: hidden;
+  background: var(--ds-bg-muted, #edf0f4);
+}
+
+.library-source-upload-progress-fill {
+  display: block;
+  height: 100%;
+  width: 40%;
+  background: var(--ds-brand, #4c6bc0);
+}
+
+.library-source-upload-progress-fill.is-indeterminate {
+  animation: library-source-upload-indet 1.1s ease-in-out infinite;
+}
+
+.library-source-upload-progress-text {
+  flex-shrink: 0;
+  font-size: 0.75rem;
+  color: var(--ds-text-secondary, #737e90);
+}
+
+@keyframes library-source-upload-indet {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(280%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .library-source-upload-progress-fill.is-indeterminate {
+    animation: none;
+    width: 100%;
+    opacity: 0.55;
+  }
+}

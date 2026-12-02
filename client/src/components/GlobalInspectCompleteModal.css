@@ -1,0 +1,48 @@
+.ui-v2.inspect-complete-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--ds-space-2, 16px);
+  background: var(--ds-overlay-backdrop, rgba(16, 24, 40, 0.45));
+}
+
+.inspect-complete-modal {
+  width: min(420px, 100%);
+  max-height: min(84vh, 640px);
+  overflow: auto;
+  border-radius: var(--ds-radius-modal, 14px);
+  border: 1px solid var(--ds-border-default, #dfe3ea);
+  background: var(--ds-bg-surface, #ffffff);
+  box-shadow: var(--ds-shadow-md, 0 2px 10px rgba(16, 24, 40, 0.06));
+  padding: var(--ds-space-2, 16px);
+  color: var(--ds-text-primary, #1b1f27);
+}
+
+.inspect-complete-modal-title {
+  margin: 0 0 var(--ds-space-1, 8px);
+  font-size: 1.05rem;
+  font-weight: 650;
+}
+
+.inspect-complete-modal-hint {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--ds-text-secondary, #5b6472);
+}
+
+.inspect-complete-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--ds-space-1, 8px);
+  margin-top: var(--ds-space-2, 16px);
+  padding-top: var(--ds-space-1_5, 12px);
+  border-top: 1px solid var(--ds-border-subtle, #eceff3);
+}
+
+.inspect-complete-modal-btn.ui-control {
+  min-height: var(--ds-control-h-md, 36px);
+}

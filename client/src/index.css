@@ -1,0 +1,477 @@
+:root {
+  font-family:
+    "SF Pro Display",
+    "SF Pro Text",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    "PingFang SC",
+    "Hiragino Sans GB",
+    "Microsoft YaHei",
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light dark;
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #242424;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  font-weight: 500;
+  color: #646cff;
+  text-decoration: inherit;
+}
+a:hover {
+  color: #535bf2;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: var(--app-viewport-height, 100dvh);
+  background: radial-gradient(circle at top, #0f172a, #020617 60%);
+}
+
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+}
+
+button {
+  border-radius: var(--btn-radius, 999px);
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: var(--btn-weight, 600);
+  font-family: inherit;
+  background-color: #1a1a1a;
+  cursor: pointer;
+  transition: border-color 0.25s;
+}
+button:hover {
+  border-color: var(--btn-secondary-border, rgba(60, 60, 67, 0.18));
+}
+button:focus,
+button:focus-visible,
+a:focus,
+a:focus-visible,
+input:focus,
+input:focus-visible,
+select:focus,
+select:focus-visible,
+textarea:focus,
+textarea:focus-visible,
+[tabindex]:focus,
+[tabindex]:focus-visible {
+  outline: none;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color: #213547;
+    background-color: #ffffff;
+  }
+  a:hover {
+    color: #747bff;
+  }
+  button {
+    background-color: #f9f9f9;
+  }
+}
+
+/* Global design rhythm (8pt grid) — base tokens; fluid overrides in styles/tokens.css */
+:root {
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --title-lg: 24px;
+  --title-md: 20px;
+  --title-sm: 16px;
+  --accent-strong: #007aff;
+  --accent-soft: #eaf3ff;
+  --accent-border: rgba(0, 122, 255, 0.42);
+  --accent-text: #1e3a8a;
+  --primary-btn-bg: #007aff;
+  --primary-btn-bg-hover: #006ee6;
+  --primary-btn-border: rgba(0, 122, 255, 0.8);
+
+  /* Shared button system: same radius/weight/primary; sizes encode hierarchy */
+  --btn-radius: 999px;
+  --btn-weight: 600;
+  --btn-font-sm: 13px;
+  --btn-font-md: 13px;
+  --btn-font-lg: 15px;
+  --btn-h-sm: 32px;
+  --btn-h-md: 36px;
+  --btn-h-lg: 44px;
+  --btn-pad-x-sm: 14px;
+  --btn-pad-x-md: 16px;
+  --btn-pad-x-lg: 24px;
+  --btn-secondary-bg: #ffffff;
+  --btn-secondary-bg-hover: #f5f5f7;
+  --btn-secondary-border: rgba(60, 60, 67, 0.18);
+  --btn-secondary-text: #3a3a3c;
+  --btn-danger-bg: #9f1a16;
+  --btn-danger-bg-hover: #861511;
+  --btn-danger-soft-bg: #fff5f5;
+  --btn-danger-soft-bg-hover: #ffecec;
+  --btn-danger-soft-border: rgba(255, 59, 48, 0.28);
+  --btn-danger-soft-text: #9f1a16;
+  --btn-disabled-bg: #f2f2f4;
+  --btn-disabled-border: rgba(60, 60, 67, 0.12);
+  --btn-disabled-text: #8e8e93;
+
+  --modal-radius: 14px;
+  --modal-radius-lg: 18px;
+  --modal-backdrop: rgba(0, 0, 0, 0.24);
+}
+
+/* Soften Vite defaults so unstyled buttons inherit the app system */
+button {
+  border-radius: var(--btn-radius);
+  font-weight: var(--btn-weight);
+  font-family: inherit;
+  cursor: pointer;
+}
+button:hover {
+  border-color: var(--btn-secondary-border);
+}
+
+/* Role utilities (optional classnames; pages may also map via their own selectors) */
+.ui-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  border-radius: var(--btn-radius);
+  font-weight: var(--btn-weight);
+  font-size: var(--btn-font-md);
+  min-height: var(--btn-h-md);
+  padding: 0 var(--btn-pad-x-md);
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+.ui-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.ui-btn--sm {
+  min-height: var(--btn-h-sm);
+  padding: 0 var(--btn-pad-x-sm);
+  font-size: var(--btn-font-sm);
+}
+.ui-btn--lg {
+  min-height: var(--btn-h-lg);
+  padding: 0 var(--btn-pad-x-lg);
+  font-size: var(--btn-font-lg);
+}
+.ui-btn--primary {
+  border-color: var(--primary-btn-border);
+  background: var(--primary-btn-bg);
+  color: #ffffff;
+}
+.ui-btn--primary:hover:not(:disabled) {
+  background: var(--primary-btn-bg-hover);
+}
+.ui-btn--secondary {
+  border-color: var(--btn-secondary-border);
+  background: var(--btn-secondary-bg);
+  color: var(--btn-secondary-text);
+}
+.ui-btn--secondary:hover:not(:disabled) {
+  background: var(--btn-secondary-bg-hover);
+}
+.ui-btn--ghost {
+  border-color: transparent;
+  background: transparent;
+  color: var(--btn-secondary-text);
+}
+.ui-btn--ghost:hover:not(:disabled) {
+  background: var(--btn-secondary-bg-hover);
+}
+.ui-btn--danger {
+  border-color: rgba(159, 26, 22, 0.3);
+  background: var(--btn-danger-bg);
+  color: #ffffff;
+}
+.ui-btn--danger:hover:not(:disabled) {
+  background: var(--btn-danger-bg-hover);
+}
+.ui-btn--danger-soft {
+  border-color: var(--btn-danger-soft-border);
+  background: var(--btn-danger-soft-bg);
+  color: var(--btn-danger-soft-text);
+}
+.ui-btn--danger-soft:hover:not(:disabled) {
+  background: var(--btn-danger-soft-bg-hover);
+}
+
+/* Unified floating back-button anchor */
+.route-floating-back,
+.map-route-floating-back,
+.inspect-floating-back {
+  position: fixed;
+  right: var(--space-2);
+  bottom: var(--space-2);
+  left: auto;
+  z-index: 40;
+}
+
+/* Unified back / secondary toolbar buttons across pages */
+.uav-page-back,
+.route-back-btn,
+.map-route-back-btn,
+.inspect-back-btn,
+.scan-back-btn,
+.route-back,
+.inspect-back,
+.scan-back,
+.flight-log-back-btn,
+.inspection-data-back-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--btn-radius);
+  border: 1px solid var(--btn-secondary-border);
+  background: rgba(255, 255, 255, 0.96);
+  color: var(--btn-secondary-text);
+  min-height: var(--btn-h-md);
+  padding: 0 var(--btn-pad-x-md);
+  font-size: var(--btn-font-md);
+  font-weight: var(--btn-weight);
+  line-height: 20px;
+  cursor: pointer;
+}
+
+.uav-page-back:hover,
+.route-back-btn:hover,
+.map-route-back-btn:hover,
+.inspect-back-btn:hover,
+.scan-back-btn:hover,
+.route-back:hover,
+.inspect-back:hover,
+.scan-back:hover,
+.flight-log-back-btn:hover,
+.inspection-data-back-btn:hover {
+  background: var(--btn-secondary-bg-hover);
+}
+
+/* Cross-page primary / secondary / danger role mapping (light product chrome) */
+button.primary,
+.inspect-primary-btn,
+.inspect-modal-btn.primary,
+.scan-modal-btn.primary,
+.scan-action-primary,
+.uav-sync-modal-btn.primary,
+.homepage-modal-btn.primary,
+.primary-action {
+  border-radius: var(--btn-radius);
+  font-weight: var(--btn-weight);
+  border-color: var(--primary-btn-border);
+  background: var(--primary-btn-bg);
+  color: #ffffff;
+}
+
+button.primary:hover:not(:disabled),
+.inspect-primary-btn:hover:not(:disabled),
+.inspect-modal-btn.primary:hover:not(:disabled),
+.scan-modal-btn.primary:hover:not(:disabled),
+.scan-action-primary:hover:not(:disabled),
+.uav-sync-modal-btn.primary:hover:not(:disabled),
+.homepage-modal-btn.primary:hover:not(:disabled),
+.primary-action:hover:not(:disabled) {
+  background: var(--primary-btn-bg-hover);
+}
+
+button.secondary,
+.inspect-secondary-btn,
+.inspect-modal-btn.secondary,
+.scan-modal-btn.secondary,
+.scan-action-secondary,
+.uav-sync-modal-btn.secondary,
+.map-route-delete-modal-btn.secondary,
+.homepage-modal-btn.secondary,
+.secondary-action {
+  border-radius: var(--btn-radius);
+  font-weight: var(--btn-weight);
+  border-color: var(--btn-secondary-border);
+  background: var(--btn-secondary-bg);
+  color: var(--btn-secondary-text);
+}
+
+button.secondary:hover:not(:disabled),
+.inspect-secondary-btn:hover:not(:disabled),
+.inspect-modal-btn.secondary:hover:not(:disabled),
+.scan-modal-btn.secondary:hover:not(:disabled),
+.scan-action-secondary:hover:not(:disabled),
+.uav-sync-modal-btn.secondary:hover:not(:disabled),
+.map-route-delete-modal-btn.secondary:hover:not(:disabled),
+.homepage-modal-btn.secondary:hover:not(:disabled),
+.secondary-action:hover:not(:disabled) {
+  background: var(--btn-secondary-bg-hover);
+}
+
+button.ghost,
+.homepage-ble-refresh {
+  border-radius: var(--btn-radius);
+  font-weight: var(--btn-weight);
+}
+
+.map-route-delete-modal-btn.danger,
+.homepage-modal-btn.danger,
+.inspect-modal-btn.danger {
+  border-radius: var(--btn-radius);
+  font-weight: var(--btn-weight);
+  border-color: rgba(159, 26, 22, 0.3);
+  background: var(--btn-danger-bg);
+  color: #ffffff;
+}
+
+.map-route-delete-modal-btn.danger:hover:not(:disabled),
+.homepage-modal-btn.danger:hover:not(:disabled),
+.inspect-modal-btn.danger:hover:not(:disabled) {
+  background: var(--btn-danger-bg-hover);
+}
+
+.uav-card-delete-btn,
+.map-route-delete-btn,
+.inspect-task-action.danger,
+.inspection-data-archive-delete-btn,
+.scan-banner-btn.danger,
+.scan-action-btn.scan-action-danger {
+  border-radius: var(--btn-radius);
+  font-weight: var(--btn-weight);
+  border-color: var(--btn-danger-soft-border);
+  background: var(--btn-danger-soft-bg);
+  color: var(--btn-danger-soft-text);
+}
+
+.uav-card-delete-btn:hover:not(:disabled),
+.map-route-delete-btn:hover:not(:disabled),
+.inspect-task-action.danger:hover:not(:disabled),
+.inspection-data-archive-delete-btn:hover:not(:disabled),
+.scan-banner-btn.danger:hover:not(:disabled),
+.scan-action-btn.scan-action-danger:hover:not(:disabled) {
+  background: var(--btn-danger-soft-bg-hover);
+  border-color: rgba(255, 59, 48, 0.4);
+  color: var(--btn-danger-soft-text);
+}
+
+/* Modal chrome tokens */
+.homepage-modal-backdrop,
+.map-route-modal-backdrop,
+.inspect-modal-backdrop,
+.uav-sync-modal-backdrop,
+.scan-modal-backdrop {
+  background: var(--modal-backdrop);
+}
+
+.homepage-delete-modal,
+.homepage-wifi-modal,
+.map-route-delete-modal,
+.inspect-modal,
+.uav-sync-modal,
+.scan-modal {
+  border-radius: var(--modal-radius);
+}
+
+.homepage-add-modal {
+  border-radius: var(--modal-radius-lg);
+}
+
+/* Size convergence for common CTAs / modal actions */
+button.primary,
+button.secondary,
+button.ghost,
+.inspect-primary-btn,
+.inspect-secondary-btn,
+.inspect-modal-btn,
+.scan-modal-btn,
+.scan-action-btn,
+.uav-sync-modal-btn,
+.map-route-delete-modal-btn,
+.homepage-modal-btn,
+.map-route-refresh-btn,
+.map-route-batch-btn,
+.inspection-data-explorer-btn,
+.library-source-browse,
+.library-source-upload-btn,
+.source-picker-refresh {
+  min-height: var(--btn-h-md);
+  font-size: var(--btn-font-md);
+  font-weight: var(--btn-weight);
+  border-radius: var(--btn-radius);
+}
+
+.homepage-ble-device-connect,
+.uav-card-delete-btn,
+.inspect-task-action,
+.inspect-file-browse-btn,
+.inspect-view-mode-btn,
+.map-route-preview-btn,
+.map-route-delete-btn,
+.map-route-clear-btn,
+.inspection-data-archive-delete-btn,
+.global-uav-alert-action {
+  min-height: var(--btn-h-sm);
+  font-size: var(--btn-font-sm);
+  font-weight: var(--btn-weight);
+  border-radius: var(--btn-radius);
+}
+
+.primary-action {
+  min-height: var(--btn-h-lg);
+  font-size: var(--btn-font-lg);
+  font-weight: var(--btn-weight);
+  border-radius: var(--btn-radius);
+}
+
+/* Text-link / ghost toolbar actions keep no chrome */
+.map-route-catalog-head .map-route-refresh-btn,
+.map-route-table-actions-inner .map-route-preview-btn,
+.map-route-table-actions-inner .map-route-delete-btn,
+.inspection-data-catalog-head .inspection-data-explorer-btn {
+  min-height: auto;
+  padding: 0;
+  border: none;
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* Unified table baseline + sticky header */
+.waypoint-table,
+.map-route-table {
+  table-layout: fixed;
+}
+
+.waypoint-table thead th,
+.map-route-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #f5f5f7;
+  font-size: var(--table-font-size, 12px);
+  line-height: 20px;
+  padding: var(--space-1);
+  border-bottom: 1px solid rgba(60, 60, 67, 0.12);
+}
+
+.waypoint-table tbody td,
+.map-route-table tbody td {
+  font-size: var(--table-font-size, 12px);
+  line-height: 20px;
+  padding: var(--space-1);
+  border-bottom: 1px solid rgba(60, 60, 67, 0.08);
+}
+

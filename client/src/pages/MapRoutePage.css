@@ -1,0 +1,721 @@
+/* Map & route — spatial workbench (canvas + inspector).
+ * Shell / controls use `.ui-v2` tokens; Three.js canvas stays inverted (--ds-media-bg). */
+
+.map-route-page {
+  --map-route-catalog-min-h: 12.5rem;
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  padding: var(--space-page);
+  box-sizing: border-box;
+  gap: var(--ds-space-2);
+  overflow-x: hidden;
+}
+
+.map-route-header.ui-page-header {
+  flex: 0 0 auto;
+}
+
+.map-route-page .map-route-back-btn.ui-control--secondary {
+  border-radius: var(--ds-radius-control);
+  font-weight: 500;
+}
+
+.map-route-main.split-workbench {
+  align-items: stretch;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+/* ── Inverted data canvas (point cloud readability) ── */
+.map-route-left {
+  position: relative;
+  min-height: 0;
+  border-radius: var(--ds-radius-card);
+  overflow: hidden;
+  background: var(--ds-media-bg);
+  border: 1px solid var(--ds-border-default);
+  box-shadow: var(--ds-shadow-xs);
+}
+
+.map-route-left.map-route-left--inverted-canvas {
+  /* Inverted data canvas: matches Three.js clear color 0x020617 / --ds-media-bg */
+  background: var(--ds-media-bg);
+}
+
+.map-route-canvas {
+  position: absolute;
+  inset: 0;
+}
+
+.map-route-canvas canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.map-route-overlay-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 12;
+  padding: var(--ds-space-1);
+  pointer-events: none;
+}
+
+.map-route-binding-bar.ui-canvas-toolbar {
+  max-width: 100%;
+}
+
+.map-route-binding-label {
+  font-weight: 500;
+  color: var(--ds-text-primary);
+}
+
+.map-route-canvas-status {
+  flex-shrink: 0;
+}
+
+.map-route-clear-btn.ui-control {
+  min-height: var(--ds-control-h-sm);
+  padding: 0 var(--ds-space-1);
+  font-size: 0.75rem;
+}
+
+.map-route-canvas-alert {
+  position: absolute;
+  left: var(--ds-space-1);
+  right: var(--ds-space-1);
+  bottom: var(--ds-space-1);
+  z-index: 12;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-0_5);
+  padding: var(--ds-space-1) var(--ds-space-1_5);
+  border-radius: var(--ds-radius-control);
+  border: 1px solid var(--ds-danger-border);
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: var(--ds-shadow-sm);
+  color: var(--ds-danger-strong);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  pointer-events: none;
+}
+
+/* ── Inspector panel ── */
+.map-route-right {
+  min-height: 0;
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-1_5);
+  padding: var(--ds-space-1_5);
+  border-radius: var(--ds-radius-card);
+  background: var(--ds-bg-surface);
+  border: 1px solid var(--ds-border-default);
+  box-shadow: var(--ds-shadow-xs);
+  overflow: hidden;
+}
+
+.map-route-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ds-space-1);
+  flex-shrink: 0;
+}
+
+.map-route-panel-title {
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--ds-text-primary);
+}
+
+.map-route-batch-btn.ui-control {
+  flex-shrink: 0;
+  min-height: var(--ds-control-h-sm);
+  padding: 0 var(--ds-space-1_5);
+  font-size: 0.75rem;
+}
+
+.map-route-batch-hidden {
+  position: absolute;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.map-route-batch-alert,
+.map-route-error {
+  flex-shrink: 0;
+  margin: 0;
+  border: 1px solid var(--ds-danger-border);
+  color: var(--ds-danger-strong);
+  background: var(--ds-danger-soft);
+  border-radius: var(--ds-radius-card);
+  padding: var(--ds-space-1) var(--ds-space-1_5);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+.map-route-batch-alert {
+  border-color: var(--ds-border-default);
+  color: var(--ds-text-primary);
+  background: var(--ds-bg-subtle);
+}
+
+.map-route-decimate-block {
+  flex-shrink: 0;
+}
+
+.map-route-decimate-label {
+  display: block;
+  margin: 0 0 var(--ds-space-0_5);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--ds-text-secondary);
+}
+
+.map-route-decimate {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-1);
+}
+
+.map-route-decimate-slider {
+  flex: 1;
+  min-width: 0;
+  height: 4px;
+  margin: 0;
+  accent-color: var(--ds-brand);
+  cursor: pointer;
+}
+
+.map-route-decimate-slider:disabled {
+  opacity: var(--ds-disabled-opacity);
+  cursor: not-allowed;
+}
+
+.map-route-decimate-slider:focus-visible {
+  outline: none;
+  box-shadow: var(--ds-shadow-focus);
+}
+
+.map-route-decimate-value {
+  flex-shrink: 0;
+  min-width: 2.75rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--ds-text-primary);
+  text-align: right;
+}
+
+.map-route-hint {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.45;
+  color: var(--ds-text-secondary);
+}
+
+.map-route-video-panel.ui-panel {
+  flex-shrink: 0;
+}
+
+.map-route-video-wrap {
+  margin-top: var(--ds-space-0_5);
+  border-radius: var(--ds-radius-control);
+  overflow: hidden;
+  background: var(--ds-media-bg);
+  border: 1px solid var(--ds-border-default);
+}
+
+.map-route-local-video {
+  display: block;
+  width: 100%;
+  max-height: 220px;
+  background: #000;
+}
+
+.map-route-catalog-stack.scroll-region {
+  flex: 1 1 auto;
+  min-height: calc(var(--map-route-catalog-min-h) * 2 + var(--ds-space-2));
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-1_5);
+}
+
+.map-route-catalog {
+  display: flex;
+  flex: 1 1 var(--map-route-catalog-min-h);
+  flex-direction: column;
+  gap: var(--ds-space-1);
+  min-height: var(--map-route-catalog-min-h);
+  padding: var(--ds-space-1_5);
+  border: 1px solid var(--ds-border-default);
+  border-radius: var(--ds-radius-card);
+  background: var(--ds-bg-subtle);
+  box-sizing: border-box;
+}
+
+.map-route-catalog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ds-space-1);
+  flex-shrink: 0;
+}
+
+.map-route-catalog-head h3 {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ds-text-primary);
+}
+
+.map-route-refresh-btn.ui-control--text {
+  flex-shrink: 0;
+  min-height: auto;
+  padding: 0;
+  font-size: 0.75rem;
+}
+
+.map-route-table-wrap {
+  flex: 1 1 auto;
+  min-height: 7.5rem;
+  overflow-x: auto;
+  overflow-y: auto;
+  border-radius: var(--ds-radius-control);
+  border: 1px solid var(--ds-border-default);
+  background: var(--ds-bg-surface);
+}
+
+.map-route-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.75rem;
+}
+
+.map-route-table th,
+.map-route-table td {
+  padding: var(--ds-space-1);
+  text-align: left;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--ds-border-subtle);
+  line-height: 1.35;
+}
+
+.map-route-table th {
+  color: var(--ds-text-secondary);
+  font-weight: 500;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--ds-bg-subtle);
+}
+
+.map-route-table td {
+  color: var(--ds-text-primary);
+  word-break: break-word;
+}
+
+.map-route-table th.map-route-table-actions,
+.map-route-table td.map-route-table-actions {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.map-route-mono {
+  font-variant-numeric: tabular-nums;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.6875rem;
+  color: var(--ds-text-secondary);
+  white-space: nowrap;
+}
+
+.map-route-asset-name {
+  display: inline;
+  font-weight: 500;
+}
+
+.map-route-row-badge {
+  display: inline-flex;
+  margin-left: var(--ds-space-0_5);
+  vertical-align: middle;
+}
+
+.map-route-table tr.is-selected td {
+  background: var(--ds-brand-soft);
+}
+
+.map-route-table tr.is-selected td:first-child {
+  box-shadow: inset 3px 0 0 var(--ds-brand);
+}
+
+.map-route-table tr:hover td {
+  background: var(--ds-bg-muted);
+}
+
+.map-route-table tr.is-selected:hover td {
+  background: var(--ds-brand-soft);
+}
+
+.map-route-table .ui-empty-state,
+.map-route-inline-empty.ui-empty-state {
+  padding: var(--ds-space-2) var(--ds-space-1);
+}
+
+.map-route-table--scenes {
+  table-layout: fixed;
+  min-width: 29rem;
+}
+
+.map-route-table--scenes .map-route-col-name {
+  width: 6rem;
+}
+
+.map-route-table--scenes .map-route-col-type {
+  width: 5.5rem;
+}
+
+.map-route-table--scenes .map-route-col-size {
+  width: 4.75rem;
+}
+
+.map-route-table--scenes .map-route-col-actions {
+  width: 13rem;
+}
+
+.map-route-table--scenes th:first-child,
+.map-route-table--scenes td:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  min-width: 5.5rem;
+  background: var(--ds-bg-surface);
+  box-shadow: 1px 0 0 var(--ds-border-subtle);
+}
+
+.map-route-table--scenes th:first-child {
+  z-index: 3;
+  background: var(--ds-bg-subtle);
+}
+
+.map-route-table--scenes td:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.map-route-table--scenes tr.is-selected td:first-child {
+  background: var(--ds-brand-soft);
+}
+
+.map-route-table--scenes tr:hover td:first-child {
+  background: var(--ds-bg-muted);
+}
+
+.map-route-table--scenes tr.is-selected:hover td:first-child {
+  background: var(--ds-brand-soft);
+}
+
+.map-route-table--routes {
+  table-layout: fixed;
+  min-width: 21rem;
+}
+
+.map-route-table--routes .map-route-col-name {
+  width: 45%;
+}
+
+.map-route-table--routes .map-route-col-duration {
+  width: 7.25rem;
+}
+
+.map-route-table--routes .map-route-col-actions {
+  width: 8rem;
+}
+
+.map-route-table--routes th:first-child,
+.map-route-table--routes td:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  min-width: 4.75rem;
+  background: var(--ds-bg-surface);
+  box-shadow: 1px 0 0 var(--ds-border-subtle);
+}
+
+.map-route-table--routes th:first-child {
+  z-index: 3;
+  background: var(--ds-bg-subtle);
+}
+
+.map-route-table--routes td:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.map-route-table--routes tr.is-selected td:first-child {
+  background: var(--ds-brand-soft);
+}
+
+.map-route-table--routes tr:hover td:first-child {
+  background: var(--ds-bg-muted);
+}
+
+.map-route-table--routes tr.is-selected:hover td:first-child {
+  background: var(--ds-brand-soft);
+}
+
+.map-route-table-actions-inner {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--ds-space-1);
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+/* Row actions: low emphasis text controls (not filled buttons) */
+.map-route-table-actions-inner .map-route-preview-btn.ui-control,
+.map-route-table-actions-inner .map-route-optimize-btn.ui-control,
+.map-route-table-actions-inner .map-route-delete-btn.ui-control {
+  min-height: auto;
+  min-width: auto;
+  padding: 0;
+  border: none;
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.map-route-table-actions-inner .map-route-preview-btn.ui-control,
+.map-route-table-actions-inner .map-route-optimize-btn.ui-control {
+  color: var(--ds-brand-strong);
+}
+
+.map-route-table-actions-inner .map-route-preview-btn.ui-control:hover:not(:disabled),
+.map-route-table-actions-inner .map-route-optimize-btn.ui-control:hover:not(:disabled) {
+  background: transparent;
+  border: none;
+  color: var(--ds-brand);
+  text-decoration: underline;
+}
+
+.map-route-table-actions-inner .map-route-preview-btn.ui-control:focus-visible,
+.map-route-table-actions-inner .map-route-optimize-btn.ui-control:focus-visible {
+  outline: none;
+  box-shadow: var(--ds-shadow-focus);
+  border-radius: var(--ds-radius-control);
+}
+
+.map-route-table-actions-inner .map-route-preview-btn.ui-control:disabled,
+.map-route-table-actions-inner .map-route-optimize-btn.ui-control:disabled {
+  color: var(--ds-disabled-text);
+  opacity: 1;
+}
+
+.map-route-table-actions-inner .map-route-delete-btn.ui-control {
+  color: var(--ds-danger);
+}
+
+.map-route-table-actions-inner .map-route-delete-btn.ui-control:hover:not(:disabled) {
+  background: transparent;
+  border: none;
+  color: var(--ds-danger-strong);
+  text-decoration: underline;
+}
+
+.map-route-table-actions-inner .map-route-delete-btn.ui-control:focus-visible {
+  outline: none;
+  box-shadow: var(--ds-shadow-focus);
+  border-radius: var(--ds-radius-control);
+}
+
+.map-route-table-actions-inner .map-route-delete-btn.ui-control:disabled {
+  color: var(--ds-disabled-text);
+  opacity: 1;
+}
+
+/* ── Delete modal ── */
+.map-route-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--ds-space-2);
+  background: var(--ds-overlay-backdrop);
+}
+
+.map-route-delete-modal {
+  width: min(480px, 100%);
+  max-height: min(84vh, 680px);
+  overflow: auto;
+  border-radius: var(--ds-radius-modal);
+  border: 1px solid var(--ds-border-default);
+  background: var(--ds-bg-surface);
+  box-shadow: var(--ds-shadow-md);
+  padding: var(--ds-space-2) var(--ds-space-2) var(--ds-space-1_5);
+  color: var(--ds-text-primary);
+}
+
+.map-route-delete-modal-title {
+  margin: 0 0 var(--ds-space-1_5);
+  font-size: 1.05rem;
+  font-weight: 650;
+  color: var(--ds-text-primary);
+}
+
+.map-route-delete-options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-1);
+}
+
+.map-route-delete-option {
+  display: flex;
+  gap: var(--ds-space-1);
+  align-items: flex-start;
+  padding: var(--ds-space-1) var(--ds-space-1_5);
+  border-radius: var(--ds-radius-card);
+  border: 1px solid var(--ds-border-default);
+  background: var(--ds-bg-subtle);
+  cursor: pointer;
+  transition: border-color var(--ds-transition), background var(--ds-transition);
+}
+
+.map-route-delete-option input {
+  margin-top: 0.2rem;
+}
+
+.map-route-delete-option strong {
+  display: block;
+  font-size: 0.875rem;
+  color: var(--ds-text-primary);
+  margin-bottom: var(--ds-space-0_5);
+}
+
+.map-route-delete-option-desc {
+  display: block;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--ds-text-secondary);
+}
+
+.map-route-delete-option.is-selected {
+  border-color: var(--ds-brand);
+  background: var(--ds-brand-soft);
+}
+
+.map-route-delete-option--danger.is-selected {
+  border-color: var(--ds-danger);
+  background: var(--ds-danger-soft);
+}
+
+.map-route-delete-option.is-disabled {
+  opacity: var(--ds-disabled-opacity);
+  cursor: not-allowed;
+}
+
+.map-route-delete-option:focus-within:not(.is-disabled) {
+  box-shadow: var(--ds-shadow-focus);
+}
+
+.map-route-delete-modal-error {
+  margin: var(--ds-space-1) 0 0;
+  color: var(--ds-danger-strong);
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.map-route-delete-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--ds-space-1);
+  margin-top: var(--ds-space-2);
+  padding-top: var(--ds-space-1_5);
+  border-top: 1px solid var(--ds-border-subtle);
+}
+
+.map-route-delete-modal-btn.ui-control {
+  min-height: var(--ds-control-h-md);
+}
+
+.map-route-delete-modal-btn--confirm.ui-control--danger-soft {
+  border-color: var(--ds-danger);
+  background: var(--ds-danger);
+  color: #fff;
+}
+
+.map-route-delete-modal-btn--confirm.ui-control--danger-soft:hover:not(:disabled) {
+  background: var(--ds-danger-strong);
+  border-color: var(--ds-danger-strong);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .map-route-delete-option {
+    transition: none;
+  }
+}
+
+/* Short height: keep canvas usable; inspector scrolls independently */
+@media (max-height: 720px) {
+  .map-route-page {
+    gap: var(--ds-space-1);
+  }
+
+  .map-route-left {
+    min-height: 220px;
+  }
+
+  .map-route-catalog-stack.scroll-region {
+    min-height: 10rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .map-route-page {
+    padding: var(--ds-space-1_5);
+  }
+
+  .map-route-right {
+    overflow: visible;
+    max-height: none;
+  }
+
+  .map-route-catalog-stack.scroll-region {
+    min-height: 0;
+    overflow: visible;
+  }
+
+  .map-route-table-wrap {
+    max-height: 16rem;
+  }
+
+  .map-route-table-actions-inner {
+    gap: var(--ds-space-1_5);
+  }
+
+  .map-route-table-actions-inner .map-route-preview-btn.ui-control,
+  .map-route-table-actions-inner .map-route-optimize-btn.ui-control,
+  .map-route-table-actions-inner .map-route-delete-btn.ui-control {
+    min-height: var(--ds-touch-min);
+    padding: 0 var(--ds-space-0_5);
+  }
+}

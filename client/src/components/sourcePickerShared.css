@@ -1,0 +1,84 @@
+/* 场景/航线选择器共用。颜色走 --ds-*（无祖先时用回退值），不再默认深色。 */
+
+.source-picker-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-1, 8px);
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+}
+
+.source-picker-row {
+  display: flex;
+  gap: var(--ds-space-1, 8px);
+  align-items: center;
+}
+
+.source-picker-select {
+  flex: 1;
+  min-width: 0;
+  min-height: var(--ds-control-h-md, 36px);
+  padding: 0 var(--ds-space-1, 8px);
+  border-radius: var(--ds-radius-control, 8px);
+  border: 1px solid var(--ds-border-default, #dfe3ea);
+  background: var(--ds-bg-surface, #ffffff);
+  color: var(--ds-text-primary, #1b1f27);
+  font-size: 0.8125rem;
+  color-scheme: light;
+}
+
+.source-picker-select:disabled {
+  opacity: var(--ds-disabled-opacity, 0.45);
+  background: var(--ds-bg-muted, #edf0f4);
+  color: var(--ds-text-tertiary, #5a6272);
+  cursor: not-allowed;
+}
+
+.source-picker-select:focus-visible {
+  outline: none;
+  border-color: var(--ds-brand, #4c6bc0);
+  box-shadow: var(--ds-shadow-focus, 0 0 0 3px rgba(76, 107, 192, 0.28));
+}
+
+.source-picker-refresh {
+  flex-shrink: 0;
+}
+
+.source-picker-msg {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--ds-text-secondary, #737e90);
+}
+
+.source-picker-msg.error {
+  color: var(--ds-danger-strong, #9e332e);
+}
+
+.source-picker-msg.ok {
+  color: var(--ds-text-secondary, #737e90);
+}
+
+.inspect-field.mission-scene-picker .source-picker-body,
+.inspect-field.library-source-picker .source-picker-body,
+.field.mission-scene-picker .source-picker-body,
+.field.library-source-picker .source-picker-body {
+  width: 100%;
+}
+
+.field.mission-scene-picker,
+.field.library-source-picker {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-1, 8px);
+}
+
+.field.mission-scene-picker .label,
+.field.library-source-picker .label {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  color: var(--ds-text-secondary, #737e90);
+  font-weight: 500;
+}

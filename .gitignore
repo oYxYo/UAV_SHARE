@@ -1,0 +1,81 @@
+# Dependencies
+**/node_modules/
+**/__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Build outputs
+client/dist/
+client/dist-ssr/
+server/public/
+server/uav-server.exe
+desktop/
+**/build/
+tools/ble-provision/**/dist/
+
+# Tool binaries fetched or built locally (configs and READMEs stay tracked)
+tools/ffmpeg/**/ffmpeg.exe
+tools/ffmpeg/**/*.zip
+tools/mediamtx/**/mediamtx.exe
+# Upstream map_refine checkout. A packaged exe under tools/map_refine/ is not ignored.
+/map_refine/
+# Dated local drop, not part of the product
+/1028/
+
+# Runtime data and logs
+/data/
+server/data/
+server/scene/
+server/logs/
+server/uavs.json
+server/.healthcheck/
+uav-mock-py/uav_data/
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+*.tmp
+.uavs.json.tmp-*
+
+# Local env and secrets
+.env
+.env.*
+!.env.example
+!**/.env.example
+*.local
+
+# TLS material. The cert denylist is configuration and stays tracked.
+server/certs/*.key
+server/certs/*.crt
+!server/certs/uav-cert-denylist.json
+tools/mediamtx/**/*.key
+tools/mediamtx/**/*.crt
+/pki/
+
+# Large local assets (scenes, recordings, saved routes)
+*.pcd
+*.mp4
+*.route.json
+
+# IDE and OS
+.cursor/
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Test and tooling caches
+coverage/
+.nyc_output/
+.eslintcache
+*.tsbuildinfo

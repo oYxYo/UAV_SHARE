@@ -1,0 +1,100 @@
+/* 任务场景 / 优化场景 / 预览场景 — 资源类别，不是成功/失败状态。
+   任务与预览复用 --ds-* 色板，但不套用 UiStatusBadge 的 running/success 语义。
+   优化使用独立类别色，避免和警告色混在一起。 */
+
+.scene-role-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--ds-radius-pill, 999px);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  line-height: 1.2;
+}
+
+.scene-role-badge--sm {
+  padding: 0.12rem 0.5rem;
+  font-size: 0.72rem;
+}
+
+.scene-role-badge--md {
+  padding: 0.18rem 0.62rem;
+  font-size: 0.78rem;
+}
+
+.scene-role-badge--mission {
+  background: var(--ds-success-soft, #e4f6ee);
+  border: 1px solid var(--ds-success, #1fa971);
+  color: var(--ds-success-strong, #157352);
+}
+
+.scene-role-badge--preview {
+  background: var(--ds-brand-soft, #e8eefa);
+  border: 1px solid var(--ds-brand, #4c6bc0);
+  color: var(--ds-brand-strong, #3d5aa8);
+}
+
+.scene-role-badge--refined {
+  background: #f4eefe;
+  border: 1px solid #7b57b8;
+  color: #5a3d88;
+}
+
+.scene-role-badge-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.scene-role-badge-empty {
+  color: var(--ds-text-secondary, #737e90);
+}
+
+.scene-role-callout {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0.55rem 0.65rem;
+  border-radius: var(--ds-radius-card, 10px);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
+.scene-role-callout-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.scene-role-callout--mission {
+  background: var(--ds-success-soft, #e4f6ee);
+  border: 1px solid var(--ds-success, #1fa971);
+  color: var(--ds-success-strong, #157352);
+}
+
+.scene-role-callout--preview {
+  background: var(--ds-brand-soft, #e8eefa);
+  border: 1px solid var(--ds-brand, #4c6bc0);
+  color: var(--ds-brand-strong, #3d5aa8);
+}
+
+.scene-role-callout--refined {
+  background: #f4eefe;
+  border: 1px solid #7b57b8;
+  color: #5a3d88;
+}
+
+.scene-role-callout--preview .scene-role-badge--preview,
+.scene-role-callout--mission .scene-role-badge--mission,
+.scene-role-callout--refined .scene-role-badge--refined {
+  flex-shrink: 0;
+  margin-top: 0.05rem;
+}
+
+.inspect-page .scene-role-callout--preview,
+.inspect-page .scene-role-callout--mission,
+.inspect-page .scene-role-callout--refined {
+  margin-top: 0.35rem;
+}

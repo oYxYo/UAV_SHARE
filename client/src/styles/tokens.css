@@ -1,0 +1,79 @@
+/* Layer 1 — Global design tokens (fluid typography + spacing + breakpoints) */
+
+:root {
+  /* Breakpoint reference (for docs / JS; CSS uses @media directly) */
+  --bp-sm: 768px;
+  --bp-md: 1024px;
+  --bp-lg: 1280px;
+  --bp-xl: 1536px;
+
+  /* Fluid root typography: laptop slightly smaller, desktop slightly larger */
+  --font-root: clamp(14px, 13px + 0.15vw, 16px);
+
+  /* Fluid spacing */
+  --space-page: clamp(12px, 1.2vw, 24px);
+  --space-panel: clamp(8px, 1vw, 12px);
+
+  /* 8pt grid (scale with root where useful) */
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2rem;
+
+  /* Fluid title scale */
+  --title-lg: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+  --title-md: clamp(1.125rem, 1rem + 0.3vw, 1.25rem);
+  --title-sm: clamp(0.875rem, 0.82rem + 0.2vw, 1rem);
+
+  /* Button typography tied to root */
+  --btn-font-sm: 0.8125rem;
+  --btn-font-md: 0.8125rem;
+  --btn-font-lg: 0.9375rem;
+
+  /* Workbench split layout */
+  --split-main: minmax(0, 1.45fr);
+  --split-side: minmax(280px, 0.85fr);
+  --split-gap: clamp(8px, 1vw, 12px);
+  --split-stack-height: clamp(280px, 42dvh, 520px);
+
+  /* App shell: capped on laptop/desktop; full bleed from 1920px up (see media query below) */
+  --app-shell-max-width: 1920px;
+  --app-viewport-height: 100dvh;
+  /* Short viewport: allow whole-page scroll (used in layout.css @media max-height) */
+  --app-shell-short-height: 900px;
+
+  /* Table density */
+  --table-font-size: clamp(0.6875rem, 0.65rem + 0.1vw, 0.75rem);
+
+  /* Scrollbars — thin, no arrows, subtle idle / stronger on hover */
+  --scrollbar-size: 6px;
+  --scrollbar-thumb-idle: rgba(60, 60, 67, 0.14);
+  --scrollbar-thumb: rgba(60, 60, 67, 0.28);
+  --scrollbar-thumb-hover: rgba(60, 60, 67, 0.42);
+  --scrollbar-thumb-active: rgba(60, 60, 67, 0.52);
+  --scrollbar-transition: background-color 0.2s ease;
+}
+
+html {
+  font-size: var(--font-root);
+}
+
+@media (max-width: 1279px) {
+  :root {
+    --split-main: minmax(0, 1.2fr);
+    --split-side: minmax(260px, 0.8fr);
+  }
+}
+
+@media (max-width: 1023px) {
+  :root {
+    --split-main: minmax(0, 1fr);
+    --split-side: minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 1920px) {
+  :root {
+    --app-shell-max-width: none;
+  }
+}
